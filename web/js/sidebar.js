@@ -157,7 +157,7 @@ export function createDeviceSidebar({ client, username, onRename }) {
         el('span', { class: 'skeleton-row' }),
         el('span', { class: 'skeleton-row' }),
         el('span', { class: 'skeleton-row' })));
-      list.append(el('li', { class: 'sidebar-note', text: t(state === 'connecting' ? 'Connecting to EasyLAN…' : 'Waiting for the connection to return…') }));
+      list.append(el('li', { class: 'sidebar-note', text: t(state === 'connecting' ? 'Connecting to Lumen…' : 'Waiting for the connection to return…') }));
       firstRender = false;
       return;
     }

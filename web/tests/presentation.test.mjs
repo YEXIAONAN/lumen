@@ -90,7 +90,7 @@ test("explicit fences, JSON and recognizable source/config snippets get code pre
     ["server {\n    listen 8080;\n}", "Config"],
     ["const port = 8787;\nconsole.log(port);", "JavaScript"],
     ["def greet():\n    return 'hello'", "Python"],
-    ["$ go build ./cmd/localchat", "Shell"],
+    ["$ go build ./cmd/lumen", "Shell"],
   ];
   for (const [text, language] of cases) {
     const result = presentText(text);

@@ -14,7 +14,7 @@ import (
 	"sync"
 	"testing"
 
-	"localchat/internal/chat"
+	"lumen/internal/chat"
 )
 
 type harness struct {

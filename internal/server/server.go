@@ -5,11 +5,11 @@ import (
 	"net/http"
 	"net/url"
 
-	"localchat/internal/buildinfo"
-	"localchat/internal/chat"
-	"localchat/internal/network"
-	"localchat/internal/transfer"
-	"localchat/web"
+	"lumen/internal/buildinfo"
+	"lumen/internal/chat"
+	"lumen/internal/network"
+	"lumen/internal/transfer"
+	"lumen/web"
 )
 
 type Server struct {

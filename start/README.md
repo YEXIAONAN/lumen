@@ -1,10 +1,10 @@
-# 一键启动 EasyLAN
+# 一键启动 Lumen
 
 - **Windows**：双击 `windows.cmd`（调用系统自带的 Windows PowerShell）。
 - **macOS**：双击 `macos.command`。
 - **Linux**：执行 `./start/linux.sh`，或在支持脚本运行的文件管理器中双击。
 
-脚本会自动寻找当前系统/CPU 的二进制（Windows、Linux、macOS 均支持 AMD64 / ARM64）：先检查根目录的 `easylan` / `easylan.exe`，然后检查根目录及 `release/` 中的平台名称程序，并兼容旧 `localchat` 名称。启动时打印实际选中的程序路径，避免误用旧的 `release/` 构建。缺少程序时会提示构建方式，不会自动安装 Go、Node 或其他依赖。
+脚本会自动寻找当前系统/CPU 的二进制（Windows、Linux、macOS 均支持 AMD64 / ARM64）：先检查根目录的 `lumen` / `lumen.exe`，然后检查根目录及 `release/` 中的平台名称程序，并兼容旧 `easylan` 和 `localchat` 名称。启动时打印实际选中的程序路径，避免误用旧的 `release/` 构建。缺少程序时会提示构建方式，不会自动安装 Go、Node 或其他依赖。
 
 源码开发执行 `make build` 后再启动；本地版本自动来自 Git Tag（修改过的源码带 `-dirty`）。正式发布程序携带 Release Tag，无需联网读取 GitHub。脚本只启动已有程序，不自动重新编译；重新构建后需停止旧进程，再启动才能使用新程序。
 

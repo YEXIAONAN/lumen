@@ -42,7 +42,7 @@ const zh = {
     "Open sidebar": "打开侧栏",
     "View connected devices": "查看已连接设备",
     "Server": "服务器",
-    "EasyLAN Repository": "EasyLAN 代码仓库",
+    "Lumen Repository": "Lumen 代码仓库",
     "Application version": "应用版本",
     "Version unavailable": "无法获取版本",
     "Chat messages": "聊天消息",
@@ -53,8 +53,8 @@ const zh = {
     "Messages from {name}": "来自 {name} 的消息",
     "{count} new message": "{count} 条新消息",
     "{count} new messages": "{count} 条新消息",
-    "{name} joined EasyLAN": "{name} 加入了 EasyLAN",
-    "{name} left EasyLAN": "{name} 离开了 EasyLAN",
+    "{name} joined Lumen": "{name} 加入了 Lumen",
+    "{name} left Lumen": "{name} 离开了 Lumen",
     "Message": "消息",
     "Message…": "输入消息…",
     "Send": "发送",
@@ -67,14 +67,14 @@ const zh = {
     "Long message converted to TXT.": "长消息已转换为 TXT。",
     "Could not start TXT upload. Your text is still here; retry the file transfer or send again.": "无法开始 TXT 上传，原文已保留；请重试文件传输或重新发送。",
     "Change your name": "修改名称",
-    "Welcome to EasyLAN": "欢迎使用 EasyLAN",
+    "Welcome to Lumen": "欢迎使用 Lumen",
     "Choose a name to identify this browser on your local network.": "选择一个名称，在局域网中标识此浏览器。",
     "Your name": "你的名称",
     "e.g. Waiting or Server-01": "例如 Waiting 或 Server-01",
     "Use 1–32 characters, without control characters.": "请输入 1–32 个字符，不包含控制字符。",
     "Saved in this browser. No account required.": "保存在此浏览器，无需注册账号。",
     "Save name": "保存名称",
-    "Enter EasyLAN": "进入 EasyLAN",
+    "Enter Lumen": "进入 Lumen",
     "Cancel": "取消",
     "Copy": "复制",
     "Copied": "已复制",
@@ -119,7 +119,7 @@ const zh = {
     "Dismiss error": "关闭错误提示",
     "Drop files to send": "拖入文件即可发送",
     "Up to 1 GB per file": "每个文件最大 1 GB",
-    "Connect to EasyLAN before sending files.": "请连接 EasyLAN 后再发送文件。",
+    "Connect to Lumen before sending files.": "请连接 Lumen 后再发送文件。",
     "Choose your name before sending a file.": "请设置名称后再发送文件。",
     "{name} exceeds the 1 GB file limit.": "{name} 超过 1 GB 文件大小限制。",
     "Message is too large. Consider sending it as a file.": "消息过大，请考虑作为文件发送。",
@@ -158,7 +158,7 @@ Object.assign(zh, {
     "Drop files to attach": "释放以添加文件", "Attachments": "待发送附件",
     "Remove attachment {name}": "移除附件 {name}", "View image {name}": "查看图片 {name}",
     "Device name": "设备名称", "Server information": "服务器信息", "Current address": "当前地址",
-    "Connection": "连接", "Version": "版本", "About EasyLAN": "关于 EasyLAN",
+    "Connection": "连接", "Version": "版本", "About Lumen": "关于 Lumen",
     "Simple local chat. No accounts. No cloud.": "极简局域网聊天，无账号，无云服务。",
     "Waiting": "等待", "Transferring": "传输中", "Completed": "完成", "Failed": "失败",
     "Finishing": "正在合并文件", "{seconds}s left": "剩余 {seconds} 秒", "{minutes}m left": "剩余 {minutes} 分钟",
@@ -188,10 +188,10 @@ Object.assign(zh, {
     "Only you are online": "当前仅你在线",
     "{count} devices online": "{count} 台设备在线",
     "Connection lost. Reconnecting… You can keep typing.": "连接中断，正在重连…你仍可以继续输入。",
-    "Disconnected. EasyLAN will keep retrying in the background.": "未连接，EasyLAN 将在后台持续重试。",
+    "Disconnected. Lumen will keep retrying in the background.": "未连接，Lumen 将在后台持续重试。",
     "{name} joined": "{name} 已加入",
     "{name} left": "{name} 已离开",
-    "Open EasyLAN on another device to start chatting.": "在另一台设备打开 EasyLAN 即可开始聊天。",
+    "Open Lumen on another device to start chatting.": "在另一台设备打开 Lumen 即可开始聊天。",
     "Messages will appear when the connection is restored.": "连接恢复后，消息将显示在这里。",
     "Message not sent. Your text is still here.": "消息未发送，原文已保留在这里。",
     "Message composer": "消息输入区",
@@ -267,8 +267,8 @@ export function t(key, values = {}) {
 }
 // Translate only known system/error notices, never message bodies or filenames.
 export function systemMessage(content = "") {
-    const match = content.match(/^([\s\S]+) (joined|left) (?:EasyLAN|LocalChat)$/);
-    return match ? t(`{name} ${match[2]} EasyLAN`, { name: match[1] }) : content;
+    const match = content.match(/^([\s\S]+) (joined|left) (?:Lumen|EasyLAN|LocalChat)$/);
+    return match ? t(`{name} ${match[2]} Lumen`, { name: match[1] }) : content;
 }
 export function notice(content) {
     const size = content.match(/^([\s\S]+) exceeds the 1 GB file limit\.$/);

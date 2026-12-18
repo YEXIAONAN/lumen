@@ -1,4 +1,4 @@
-module localchat
+module lumen
 
 go 1.23
 
