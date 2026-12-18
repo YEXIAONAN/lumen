@@ -64,7 +64,7 @@ function report(error) {
 
 function uploadFiles(files) {
   if (!username.value || client.state.value !== 'connected') {
-    report('Connect to EasyLAN before sending files.');
+    report('Connect to Lumen before sending files.');
     return [];
   }
   return uploads.addFiles(files);
@@ -154,10 +154,10 @@ function updateBanner(state) {
   connectionBanner.hidden = false;
   connectionBanner.dataset.state = state;
   connectionBannerText.textContent = state === 'connecting'
-    ? t('Connecting to EasyLAN…')
+    ? t('Connecting to Lumen…')
     : state === 'reconnecting'
       ? t('Connection lost. Reconnecting… You can keep typing.')
-      : t('Disconnected. EasyLAN will keep retrying in the background.');
+      : t('Disconnected. Lumen will keep retrying in the background.');
 }
 
 function updatePresence(devices) {
@@ -210,7 +210,7 @@ const infoController = new AbortController();
 void fetch('/api/info', { signal: infoController.signal }).then(async response => {
   if (!response.ok) return;
   const result = await response.json();
-  if (['EasyLAN', 'LocalChat'].includes(result.name) && typeof result.version === 'string') info.version = result.version;
+  if (['Lumen', 'EasyLAN', 'LocalChat'].includes(result.name) && typeof result.version === 'string') info.version = result.version;
   if (Array.isArray(result.lanAddresses)) info.lanAddresses = result.lanAddresses.filter(value => typeof value === 'string');
   schedule();
 }).catch(() => {

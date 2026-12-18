@@ -13,6 +13,10 @@ coverage.out
 /localchat-darwin-*
 /localchat-linux-*
 
+/lumen
+/lumen.exe
+/lumen-darwin-*
+/lumen-linux-*
 /easylan
 /easylan-darwin-*
 /easylan-linux-*

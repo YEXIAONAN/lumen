@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"localchat/internal/chat"
+	"lumen/internal/chat"
 )
 
 func (h *harness) share(name string, data []byte) chat.File {

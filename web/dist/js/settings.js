@@ -17,7 +17,7 @@ function connectionKey(state) {
 }
 
 export function showNameDialog(username, save) {
-  const dialog = modal({ title: t('Welcome to EasyLAN'), className: 'name-dialog', required: true });
+  const dialog = modal({ title: t('Welcome to Lumen'), className: 'name-dialog', required: true });
   const input = el('input', {
     id: 'device-name',
     class: 'input',
@@ -46,7 +46,7 @@ export function showNameDialog(username, save) {
   el('label', { for: 'device-name', class: 'field-label', i18n: 'Device name' }),
   input,
   hint,
-  el('button', { class: 'button primary block', type: 'submit', i18n: 'Enter EasyLAN' }));
+  el('button', { class: 'button primary block', type: 'submit', i18n: 'Enter Lumen' }));
 
   dialog.body.append(
     el('div', { class: 'name-brand' },
@@ -237,15 +237,15 @@ export function showSettings({ username, saveName, client, info, onClose }) {
       addresses,
       el('p', { class: 'settings-hint', i18n: 'Share one of these addresses with another device on the same network.' }),
       copyStatus),
-    section('About EasyLAN',
+    section('About Lumen',
       el('div', { class: 'settings-profile' },
         el('img', { src: '/logo.svg', width: '38', height: '38', alt: '', style: 'border-radius:11px' }),
         el('div', { class: 'settings-name-field' },
-          el('strong', { text: 'EasyLAN' }),
+          el('strong', { text: 'Lumen' }),
           el('p', { class: 'settings-hint', i18n: 'Same network. Chat and share.' }))),
       el('div', { style: 'margin-top:14px' },
         row('Version', versionValue),
-        row('GitHub', el('a', { href: REPOSITORY_URL, target: '_blank', rel: 'noopener noreferrer' }, 'EasyLAN', icon('external'))))),
+        row('GitHub', el('a', { href: REPOSITORY_URL, target: '_blank', rel: 'noopener noreferrer' }, 'Lumen', icon('external'))))),
   );
   dialog.body.append(el('p', { class: 'settings-section-footer', i18n: 'Simple local chat. No accounts. No cloud.' }));
   dialog.body.append(el('p', { class: 'settings-section-footer', i18n: 'Changes are saved in this browser.' }));

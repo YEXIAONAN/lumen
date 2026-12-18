@@ -15,4 +15,4 @@ release:
 	./scripts/build-release.sh
 
 clean:
-	rm -rf release easylan localchat
+	rm -rf release lumen lumen.exe easylan localchat

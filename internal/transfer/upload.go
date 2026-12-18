@@ -11,8 +11,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"localchat/internal/chat"
-	"localchat/internal/network"
+	"lumen/internal/chat"
+	"lumen/internal/network"
 )
 
 func (m *Manager) Init(w http.ResponseWriter, r *http.Request) {

@@ -24,21 +24,26 @@ try {
         'ARM64' { $localchatArch = 'arm64' }
         default { throw 'Supported Windows CPU architectures: amd64 and arm64.' }
     }
-    $localchatFilename = "easylan-windows-$localchatArch.exe"
+    $localchatFilename = "lumen-windows-$localchatArch.exe"
     $localchatBinary = $null
-    foreach ($relative in @('easylan.exe', $localchatFilename, "release\$localchatFilename", 'localchat.exe', "localchat-windows-$localchatArch.exe", "release\localchat-windows-$localchatArch.exe")) {
+    $candidates = @(
+        'lumen.exe', $localchatFilename, "release\$localchatFilename",
+        'easylan.exe', "easylan-windows-$localchatArch.exe", "release\easylan-windows-$localchatArch.exe",
+        'localchat.exe', "localchat-windows-$localchatArch.exe", "release\localchat-windows-$localchatArch.exe"
+    )
+    foreach ($relative in $candidates) {
         $candidate = Join-Path $localchatRoot $relative
         if (Test-Path -LiteralPath $candidate -PathType Leaf) { $localchatBinary = $candidate; break }
     }
     if (-not $localchatBinary) {
         throw "Missing $localchatFilename. Put it in the project root or release/, or build the project first (see README.md)."
     }
-    Write-Host "Starting EasyLAN on port $localchatPort..."
+    Write-Host "Starting Lumen on port $localchatPort..."
     Write-Host "Binary: $localchatBinary"
     Set-Location -LiteralPath $localchatRoot
     & $localchatBinary -addr "0.0.0.0:$localchatPort" @args
     exit $LASTEXITCODE
 } catch {
-    Write-Host "EasyLAN: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Lumen: $($_.Exception.Message)" -ForegroundColor Red
     exit 1
 }

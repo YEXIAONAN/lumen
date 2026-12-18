@@ -16,4 +16,4 @@ const dist = new URL('dist/', root);
 await rm(dist, { recursive: true, force: true }); await mkdir(dist);
 for (const name of ['index.html', 'js', 'css']) await cp(new URL(name, root), new URL(name, dist), { recursive: true });
 for (const name of await readdir(new URL('public/', root))) await cp(new URL(`public/${name}`, root), new URL(name, dist));
-console.log('EasyLAN static assets validated and copied to web/dist. No dependencies.');
+console.log('Lumen static assets validated and copied to web/dist. No dependencies.');

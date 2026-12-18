@@ -13,7 +13,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"localchat/internal/chat"
+	"lumen/internal/chat"
 )
 
 const (

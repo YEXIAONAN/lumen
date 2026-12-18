@@ -72,8 +72,8 @@ export function useNotification(ownIds) {
     function updateDocumentTitle() {
         const count = unreadCount.value;
         document.title = count
-            ? `(${count > 99 ? "99+" : count}) EasyLAN`
-            : "EasyLAN";
+            ? `(${count > 99 ? "99+" : count}) Lumen`
+            : "Lumen";
     }
     function updateFavicon() {
         if (!icon)

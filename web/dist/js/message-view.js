@@ -287,7 +287,7 @@ export function createMessageView(ownIds, {
       ? t('Messages will appear when the connection is restored.')
       : online > 1
         ? t('Send a message or drop a file to share with this network.')
-        : t('Open EasyLAN on another device to start chatting.');
+        : t('Open Lumen on another device to start chatting.');
   }
 
   function refresh() {

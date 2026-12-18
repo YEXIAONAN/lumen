@@ -1,22 +1,22 @@
-# EasyLAN
+# Lumen
 
-[![CI](https://github.com/YEXIAONAN/EasyLAN/actions/workflows/ci.yml/badge.svg)](https://github.com/YEXIAONAN/EasyLAN/actions/workflows/ci.yml)
+[![CI](https://github.com/YEXIAONAN/lumen/actions/workflows/ci.yml/badge.svg)](https://github.com/YEXIAONAN/lumen/actions/workflows/ci.yml)
 
 **Same network. Chat and share.**
 
-EasyLAN（原 LocalChat）是一个极简局域网聊天与临时文件传输工具。运行一个程序，同一局域网的设备用浏览器访问，就可以聊天、传图片与文件。无需账号、数据库、互联网或客户端安装。
+Lumen 是 First Light（FL）开发的极简局域网聊天与临时文件传输工具。运行一个程序，同一局域网的设备用浏览器访问，就可以聊天、传图片与文件。无需账号、数据库、互联网或客户端安装。
 
 Go + WebSocket + 原生 HTML/CSS/JavaScript。所有资源嵌入单个二进制，无 CDN、网络字体、前端框架或生产运行时依赖。
 
 ## 使用
 
-从 [EasyLAN v1.4.0 Release](https://github.com/YEXIAONAN/EasyLAN/releases/tag/v1.4.0) 下载对应系统与 CPU 的压缩包，解压后启动 `easylan`（Windows 为 `easylan.exe`），默认监听 `0.0.0.0:8787`。其他设备访问终端显示的 LAN 地址。输入设备名称后即可使用。
+从 [GitHub Releases](https://github.com/YEXIAONAN/lumen/releases) 下载对应系统与 CPU 的压缩包，解压后启动 `lumen`（Windows 为 `lumen.exe`），默认监听 `0.0.0.0:8787`。下载历史版本时请使用压缩包内原有的程序名。其他设备访问终端显示的 LAN 地址。输入设备名称后即可使用。
 
 ```sh
-./easylan
-./easylan -no-open
-./easylan -addr 0.0.0.0:9000
-./easylan -addr 127.0.0.1:8787 -no-open
+./lumen
+./lumen -no-open
+./lumen -addr 0.0.0.0:9000
+./lumen -addr 127.0.0.1:8787 -no-open
 ```
 
 - 桌面采用三栏布局：顶栏、设备侧栏、聊天与 Composer。侧栏可折叠；平板与手机自动切换为抽屉式设备列表。
@@ -32,7 +32,7 @@ Go + WebSocket + 原生 HTML/CSS/JavaScript。所有资源嵌入单个二进制�
 
 **临时性**：聊天只在页面内存，刷新清空；文件只保存在服务器本次会话的系统临时目录。Ctrl+C 正常退出会删除文件。服务器不回放历史，刷新不恢复上传。
 
-[GitHub Releases](https://github.com/YEXIAONAN/EasyLAN/releases) 中的 v1.2.0 开始使用 EasyLAN 程序与压缩包名称；v1.1.1 及此前版本仍名为 LocalChat。GitHub 仓库现为 `YEXIAONAN/EasyLAN`。
+[GitHub Releases](https://github.com/YEXIAONAN/lumen/releases) 保留已有下载文件。v1.2.0 至 v1.4.0 使用 EasyLAN 名称，v1.1.1 及此前版本使用 LocalChat 名称。后续版本使用 Lumen 名称。
 
 ## 文件与消息
 
@@ -55,7 +55,7 @@ Go + WebSocket + 原生 HTML/CSS/JavaScript。所有资源嵌入单个二进制�
 
 ## 提醒与本地偏好
 
-标签隐藏或窗口失去焦点后，对方的文字和完成文件增加未读，标题为 `(1) EasyLAN`（99+封顶），EL favicon 显示红点。返回可见且有焦点的页面后清零。自己的发送、在线状态、系统事件和分片进度不会增加未读。
+标签隐藏或窗口失去焦点后，对方的文字和完成文件增加未读，标题为 `(1) Lumen`（99+封顶），Lumen 的 favicon 显示红点。返回可见且有焦点的页面后清零。自己的发送、在线状态、系统事件和分片进度不会增加未读。
 
 发送音与接收音独立开关，默认开启。两路分别可选 Chime / Pulse / Bell / Drop / Wood 并试听，发送上行双音、接收下行双音。本地 Web Audio 生成，不下载音频；发送音以服务器回显为确认，接收音仅用于后台消息。浏览器需先有点击/键盘交互才能解锁音频，不使用系统通知权限或 Push API。
 
@@ -63,7 +63,7 @@ Go + WebSocket + 原生 HTML/CSS/JavaScript。所有资源嵌入单个二进制�
 
 ## 一键启动与配置
 
-`start/` 包含 Windows `windows.cmd`、macOS `macos.command`、Linux `linux.sh`。脚本优先查找 EasyLAN 二进制，也兼容旧 LocalChat 名称，不要求终端用户安装 Go/Node。
+`start/` 包含 Windows `windows.cmd`、macOS `macos.command`、Linux `linux.sh`。脚本优先查找 Lumen 二进制，也兼容 EasyLAN 和 LocalChat 文件名，不要求终端用户安装 Go/Node。
 
 ```sh
 cp .env.example .env
@@ -97,24 +97,24 @@ cd ..
 go test ./...
 go vet ./...
 ./scripts/build-local.sh
-./easylan
+./lumen
 ```
 
-也可执行 `make build`，完成前端构建并注入本地 Git 版本。Windows 在 Git Bash 中运行 `sh scripts/build-local.sh`，输出 `easylan.exe`。仓库保留生产 `web/dist`，因此仅用 Go 就能编译已提交界面；Node 不进入产品依赖。更新前端时需同步 dist。
+也可执行 `make build`，完成前端构建并注入本地 Git 版本。Windows 在 Git Bash 中运行 `sh scripts/build-local.sh`，输出 `lumen.exe`。仓库保留生产 `web/dist`，因此仅用 Go 就能编译已提交界面；Node 不进入产品依赖。更新前端时需同步 dist。
 
 ### 唯一版本来源
 
-`internal/buildinfo.Name = "EasyLAN"`，`internal/buildinfo.Version` 默认 `dev`。Go ldflags 注入版本，CLI、`GET /api/info`、Settings 显示同一个版本。npm 包版本只作私有工具元数据。
+`internal/buildinfo.Name = "Lumen"`，`internal/buildinfo.Version` 默认 `dev`。Go ldflags 注入版本，CLI、`GET /api/info`、Settings 显示同一个版本。npm 包版本只作私有工具元数据。
 
 正式 Release 的版本来自触发构建的 GitHub Tag。本地 `make build` / `scripts/build-local.sh` 自动读取当前 checkout 的 Git Tag：干净的 Tag 提交显示 `v1.2.0`；有未提交修改显示 `v1.2.0-dirty`；Tag 后有新提交显示 `v1.2.0-N-g<commit>`。没有可用 Tag、没有 Git，或直接执行未注入版本的 `go build` / `go run`，才显示 `dev`。程序运行时不会联网查询最新 Tag，避免把旧程序误标成新版本，也保证离线可用。浅克隆缺少 Tag 时，可执行 `git fetch --tags`。
 
 ```sh
 CGO_ENABLED=0 go build -trimpath \
-  -ldflags "-X localchat/internal/buildinfo.Version=v1.2.0" \
-  -o easylan ./cmd/localchat
+  -ldflags "-X lumen/internal/buildinfo.Version=v1.2.0" \
+  -o lumen ./cmd/lumen
 ```
 
-为兼容性保留 Go module `localchat`、`cmd/localchat`、API 路径和协议。GitHub 展示链接在 `web/js/config.js`，来源为 `git remote get-url origin`。
+Go 模块名为 `lumen`，入口为 `cmd/lumen`。现有 API 路径和协议保持兼容。应用的 GitHub 链接配置位于 `web/js/config.js`。
 
 ## CI
 
@@ -134,15 +134,15 @@ git tag v1.2.2
 git push origin v1.2.2
 ```
 
-Tag 自动决定 Release 版本；当前 `EasyLAN v1.4.0` 支持六个平台：
+Tag 自动决定 Release 版本；Lumen 发布包支持六个平台：
 
 | 平台 | 压缩包 |
 | --- | --- |
-| Windows AMD64 / ARM64 | `easylan-v1.4.0-windows-{amd64,arm64}.zip` |
-| Linux AMD64 / ARM64 | `easylan-v1.4.0-linux-{amd64,arm64}.tar.gz` |
-| macOS Intel / Apple Silicon | `easylan-v1.4.0-darwin-{amd64,arm64}.tar.gz` |
+| Windows AMD64 / ARM64 | `lumen-vX.Y.Z-windows-{amd64,arm64}.zip` |
+| Linux AMD64 / ARM64 | `lumen-vX.Y.Z-linux-{amd64,arm64}.tar.gz` |
+| macOS Intel / Apple Silicon | `lumen-vX.Y.Z-darwin-{amd64,arm64}.tar.gz` |
 
-ZIP 包含 `easylan.exe`，tar.gz 包含可执行的 `easylan`，另上传 `SHA256SUMS.txt`。Tag 自动注入版本，所有目标 `CGO_ENABLED=0`。
+ZIP 包含 `lumen.exe`，tar.gz 包含可执行的 `lumen`，另上传 `SHA256SUMS.txt`。Tag 自动注入版本，所有目标 `CGO_ENABLED=0`。
 
 ```sh
 ./scripts/build-release.sh               # 本地检查并生成 dev 六平台包，不发布
@@ -156,14 +156,14 @@ VERSION=v1.4.0 ./scripts/build-release.sh # 本地验证指定版本，不创建
 
 启动脚本监听 `0.0.0.0:<端口>`。另一台设备必须使用终端 LAN 列表中的真实 Wi-Fi / 网线地址，例如 `http://10.13.96.216:2778/`；`127.0.0.1` / `localhost` 只用于服务器本机。LAN 列表不显示 point-to-point VPN / 代理隧道地址。
 
-如果另一台设备显示 **502**，先关闭它的 VPN / 浏览器或系统代理重试，或将局域网地址设为直连；EasyLAN 自身不生成 502。可在另一台设备执行 `curl --noproxy '*' http://<服务器LAN-IP>:<端口>/api/info` 检查直连（Windows 用 `curl.exe`）。如果直连仍超时或拒绝连接，检查是否处于访客 Wi-Fi、路由器客户端隔离，以及服务器防火墙是否允许该 TCP 端口。
+如果另一台设备显示 **502**，先关闭它的 VPN / 浏览器或系统代理重试，或将局域网地址设为直连；Lumen 自身不生成 502。可在另一台设备执行 `curl --noproxy '*' http://<服务器LAN-IP>:<端口>/api/info` 检查直连（Windows 用 `curl.exe`）。如果直连仍超时或拒绝连接，检查是否处于访客 Wi-Fi、路由器客户端隔离，以及服务器防火墙是否允许该 TCP 端口。
 
 正常退出清理文件；强制终止、断电或系统崩溃无法保证清理。下载中的文件和未完成分片都随本次服务会话结束。
 
 ## 结构与协议
 
 ```text
-cmd/localchat/      Go 启动与信号退出（保留内部路径）
+cmd/lumen/          Go 启动与信号退出
 internal/          chat / transfer / server / network / buildinfo
 web/index.html     原生页面
 web/js/            transport、files、composer、message-view、settings、preview、notifications
@@ -178,4 +178,4 @@ scripts/           六平台编译与压缩
 
 协议保持兼容：`/ws?username=` 发送 hello/text，接收 welcome/presence/text/file/system/error。`POST /api/files` 创建会话、`PUT /api/files/{id}/chunks/{index}` 传二进制分片、`POST .../complete` 合并广播、`DELETE /api/files/{id}` 取消、`GET /api/files/{id}` 下载、`GET .../preview` 预览、`GET /api/info` 产品及限制信息。
 
-本次重构与验收记录见 [docs/EASYLAN-REFACTOR.md](docs/EASYLAN-REFACTOR.md)。历史 LocalChat 验收资料保留在 Git 和 docs 中。
+EasyLAN 重构与验收记录见 [docs/EASYLAN-REFACTOR.md](docs/EASYLAN-REFACTOR.md)。历史 LocalChat 验收资料保留在 Git 和 docs 中。

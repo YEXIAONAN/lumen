@@ -14,9 +14,9 @@ import (
 	"syscall"
 	"time"
 
-	"localchat/internal/buildinfo"
-	"localchat/internal/network"
-	"localchat/internal/server"
+	"lumen/internal/buildinfo"
+	"lumen/internal/network"
+	"lumen/internal/server"
 )
 
 func main() {
@@ -61,7 +61,7 @@ func run() error {
 	}
 	select {
 	case <-ctx.Done():
-		fmt.Println("\nStopping EasyLAN…")
+		fmt.Println("\nStopping Lumen…")
 		app.Hub.Close()
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 
 	"io"
-	"localchat/internal/buildinfo"
+	"lumen/internal/buildinfo"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -27,7 +27,7 @@ func TestEmbeddedFrontendAndOriginChecks(t *testing.T) {
 	}
 	body, err := io.ReadAll(resp.Body)
 	resp.Body.Close()
-	if err != nil || resp.StatusCode != 200 || !strings.Contains(string(body), "EasyLAN") {
+	if err != nil || resp.StatusCode != 200 || !strings.Contains(string(body), "Lumen") {
 		t.Fatal("embedded frontend missing")
 	}
 	if resp.Header.Get("Content-Security-Policy") == "" {
@@ -44,7 +44,7 @@ func TestEmbeddedFrontendAndOriginChecks(t *testing.T) {
 		content, _ := io.ReadAll(response.Body)
 		response.Body.Close()
 		if response.StatusCode != http.StatusOK || len(content) == 0 {
-			t.Fatalf("missing embedded EasyLAN asset %s", asset)
+			t.Fatalf("missing embedded Lumen asset %s", asset)
 		}
 	}
 	if !strings.Contains(resp.Header.Get("Content-Security-Policy"), "img-src 'self' data: blob:") {
@@ -101,7 +101,7 @@ func TestInfoReportsBinaryVersion(t *testing.T) {
 			if err := json.Unmarshal(response.Body.Bytes(), &info); err != nil {
 				t.Fatal(err)
 			}
-			if info.Name != "EasyLAN" || info.Version != version || info.ChunkSize != 16*1024*1024 {
+			if info.Name != "Lumen" || info.Version != version || info.ChunkSize != 16*1024*1024 {
 				t.Fatalf("wrong binary identity or missing existing limits: %+v", info)
 			}
 		})

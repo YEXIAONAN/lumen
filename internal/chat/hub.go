@@ -3,7 +3,7 @@ package chat
 import (
 	"encoding/json"
 
-	"localchat/internal/buildinfo"
+	"lumen/internal/buildinfo"
 	"sort"
 	"sync"
 	"time"
